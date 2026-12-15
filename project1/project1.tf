@@ -1,15 +1,15 @@
 terraform{
-    resource_provider{
-        name = "azurerm"
-        version = "3.0.0"
+    required_providers{
+        name = "hashicorp/azurerm"
+        version = ">= 3.0.02"
     }
 
-    resource_version = "1.0.0"
+    required_version = ">= 1.0.0"
 
 }
 
-azurerm{
-    {}
+provider "azurerm"{
+    features{}
 }
 
 resource "azurerm_resource_group" "finance-rg"{
@@ -19,23 +19,24 @@ resource "azurerm_resource_group" "finance-rg"{
 
 resource "azurerm_virtual_network" "finance-vnet"{
     name = "finance-vnet"
+    
     location = azurerm_resource_group.finance-rg.location
 
-    address_space = ["21.0.0.0/24"]
+    address_space = ["21.0.0.0/25"]
 }
 
 resource "azurerm_subnet" "subnet1"{
     name = "subnet1"
     virtual_network_name = azurerm_virtual_network.finance-vnet.name
 
-    address_prefix = ["21.0.0.0/25"]
+    address_prefix = ["21.0.0.0/26"]
 }
 
 resource "azurerm_subnet" "subnet2"{
     name = "subnet2"
     virtual_network_name = azurerm_virtual_network.finance-vnet.name
 
-    address_prefix = ["21.0.0.128/25"]
+    address_prefix = ["21.0.0.128/26"]
 }
 
 resource "azurerm_network_security_group" "nsg1"{
