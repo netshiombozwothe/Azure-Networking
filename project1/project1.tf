@@ -1,7 +1,7 @@
 terraform{
     required_providers{
         azurerm = {
-            name = "hashicorp/azurerm"
+            source = "hashicorp/azurerm"
             version = ">= 3.0.02"
         }
     }
@@ -23,7 +23,7 @@ resource "azurerm_virtual_network" "finance-vnet"{
     resource_group_name = azurerm_resource_group.finance-rg.name
     location = azurerm_resource_group.finance-rg.location
 
-    address_space = ["21.0.0.0/25"]
+    address_space = ["10.0.0.0/24"]
 }
 
 resource "azurerm_subnet" "subnet1"{
@@ -31,7 +31,7 @@ resource "azurerm_subnet" "subnet1"{
     resource_group_name = azurerm_resource_group.finance-rg.name
     virtual_network_name = azurerm_virtual_network.finance-vnet.name
 
-    address_prefixes = ["21.0.0.0/26"]
+    address_prefixes = ["10.0.0.0/26"]
 }
 
 resource "azurerm_subnet" "subnet2"{
@@ -39,7 +39,7 @@ resource "azurerm_subnet" "subnet2"{
     virtual_network_name = azurerm_virtual_network.finance-vnet.name
     resource_group_name = azurerm_resource_group.finance-rg.name
 
-    address_prefixes = ["21.0.0.128/26"]
+    address_prefixes = ["10.0.0.128/26"]
 }
 
 resource "azurerm_network_security_group" "nsg1"{
@@ -56,11 +56,11 @@ resource "azurerm_network_security_group" "nsg2"{
 
 }
 
-resource azurerm_subnet_security_group_association "subnet1-nsg1"{
+resource "azurerm_subnet_network_security_group_association" "subnet1-nsg1"{
     subnet_id = azurerm_subnet.subnet1.id
     network_security_group_id = azurerm_network_security_group.nsg1.id
 }
-resource azurerm_network_interface_security_group_association "nic2-nsg2"{
+resource "azurerm_network_interface_network_security_group_association" "nic2-nsg2"{
     network_interface_id = azurerm_network_interface.nic2.id
     network_security_group_id = azurerm_network_security_group.nsg2.id
 }
@@ -99,7 +99,7 @@ resource "azurerm_windows_virtual_machine" "webserver1"{
 
     user_name = "azureuser"
     user_password = var.admin_password
-    disable_password_protection = false
+    disable_password_authentication = false
 
     network_interface_ids =[azurerm_network_interface.nic1.id]
 
@@ -126,7 +126,7 @@ resource "azurerm_windows_virtual_machine" "webserver2"{
 
     user_name = "azureuser"
     user_password = var.admin_password
-    disable_password_protection = false
+    disable_password_authentication = false
         
     network_interface_ids = [azurerm_network_interface.nic2.id]
 
