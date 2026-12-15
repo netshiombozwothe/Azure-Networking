@@ -1,58 +1,66 @@
-# Terraform-Based Azure Network Infrastructure
+# Azure Network Deployment and Connectivity Testing Using Terraform
 
 ## 1. Project Overview
 
-I built an Azure network infrastructure using Terraform (Infrastructure as Code).
+This project focuses on deploying Azure network infrastructure using Terraform and configuring network security rules through the Azure Portal.
 
-The project provisions an Azure Resource Group, Virtual Network, multiple subnets, Network Security Groups (NSGs), Network Interfaces and Windows Virtual Machines.
-
-The objective is to demonstrate how Azure infrastructure can be provisioned, organised and managed programmatically rather than manually through the Azure Portal.
+My objective was to gain practical experience with Infrastructure as Code, Azure Network Security Groups, network segmentation and private network communication between Windows Virtual Machines.
 
 ## 2. Project Objectives
 
-- Automate Azure infrastructure provisioning using Terraform.
-- Implement network segmentation using Virtual Networks and subnets.
-- Configure static private IP addressing.
-- Implement network security using NSGs.
-- Deploy and connect Windows Virtual Machines to the network.
-- Understand Terraform resource dependencies and references.
+- Deploy Azure infrastructure using Terraform.
+- Create a Virtual Network with two separate subnets.
+- Deploy two Windows Server Virtual Machines.
+- Configure Network Security Groups through the Azure Portal.
+- Enable ICMP communication from Webserver 2 to Webserver 1.
+- Establish an RDP connection from Webserver 1 to Webserver 2 using private IP addressing.
+- Understand how Azure NSGs and Windows Firewall work together to control network traffic.
 
 ## 3. Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| Microsoft Azure | Cloud infrastructure |
-| Terraform | Infrastructure as Code |
-| AzureRM Provider | Terraform-to-Azure integration |
-| Windows Server 2022 | Virtual machine operating system |
-| PowerShell | Deployment and management |
+- Microsoft Azure
+- Terraform
+- AzureRM Provider
+- Windows Server 2022
+- Network Security Groups
+- Remote Desktop Protocol (RDP)
+- ICMP
 
-## 4. Architecture
+## 4. Infrastructure Architecture
 
-The infrastructure consists of:
-
-- One Azure Resource Group.
-- One Virtual Network.
-- Two subnets.
-- Two Network Security Groups.
-- Two Network Interfaces.
-- Two Windows Virtual Machines.
-
-Each virtual machine is connected to a separate subnet through its own Network Interface.
+My infrastructure consists of a Virtual Network containing two subnets.
+Each subnet hosts a Windows Server Virtual Machine through a dedicated Network Interface.
+Each workload has an associated Network Security Group, configured to control network traffic.
 
 ## 5. Implementation
 
-Terraform is used to define the infrastructure declaratively.
+### 5.1 Infrastructure Deployment Using Terraform
 
-Resources reference one another through Terraform expressions, allowing dependencies to be established automatically.
+i used Terraform to provision the Resource Group, Virtual Network, subnets, Network Security Groups, Network Interfaces and Windows Virtual Machines.
 
-For example, the Virtual Network references the Resource Group, while each subnet references the Virtual Network.
+### 5.2 Network Security Configuration Using Azure Portal
 
-## 6. Future Improvements
+After infrastructure deployment, i configured inbound & outbound security rules manually through the Azure Portal.
 
-- Configure inbound and outbound NSG rules.
-- Deploy IIS on both Windows servers.
-- Implement an Azure Load Balancer.
-- Introduce reusable Terraform modules.
-- Configure remote Terraform state.
-- Implement automated deployment using GitHub Actions.
+### 5.3 ICMP Connectivity Testing
+
+Tested ICMP communication from Webserver 2 to Webserver 1 using the ping command and verify that Echo Requests and Replies are successfully exchanged.
+
+### 5.4 Remote Desktop Connectivity Testing
+
+Initiated an RDP connection from Webserver 1 to Webserver 2 using its private IP address.
+Verify that the connection can be established successfully.
+
+## 6. Testing and Results
+
+## 7. Challenges Encountered
+
+Document configuration issues, troubleshooting steps and their resolutions.
+
+## 8. Lessons Learned
+
+Azure networking, NSG rules, Windows Firewall, ICMP and RDP.
+
+## 9. Future Improvements
+
+Explore automating NSG configuration using Terraform and implementing additional network security controls.
